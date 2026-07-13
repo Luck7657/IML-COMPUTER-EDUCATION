@@ -1,0 +1,42 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><title>IML ERP V1 Fixed</title>
+<style>body{font-family:Arial;background:#eef;margin:0}header{background:#0b5394;color:#fff;padding:12px;text-align:center}.box{background:#fff;margin:20px auto;padding:15px;max-width:800px;border-radius:8px}input,button{padding:8px;width:100%;margin:4px 0}button{background:#0b5394;color:#fff;border:0}table{width:100%;border-collapse:collapse}td,th{border:1px solid #ccc;padding:6px}</style></head>
+<body>
+<header><h2>IML ONLINE COMPUTER EDUCATION</h2><div>Private & Local - Not Registered</div></header>
+<div class='box' id='loginBox'>
+<h3>Admin Login</h3>
+<input id='u' value='ADMIN'>
+<input id='p' type='password' value='LUCK'>
+<button id='btn'>Login</button>
+</div>
+<div class='box' id='app' style='display:none'>
+<h3>Student Admission</h3>
+<input id='name' placeholder='Student Name'>
+<input id='father' placeholder='Father Name'>
+<input id='course' placeholder='Course'>
+<input id='mobile' placeholder='Mobile'>
+<button id='saveBtn'>Save Student</button>
+<table><thead><tr><th>ID</th><th>Name</th><th>Father</th><th>Course</th><th>Mobile</th></tr></thead><tbody id='list'></tbody></table>
+<p><b>THIS CERTIFICATE IS NOT REGISTERED. IT IS ISSUED ONLY FOR COURSE COMPLETION.</b></p>
+</div>
+<script>
+const loginBox=document.getElementById('loginBox');
+const app=document.getElementById('app');
+document.getElementById('btn').onclick=function(){
+ if(document.getElementById('u').value==='ADMIN' && document.getElementById('p').value==='LUCK'){
+   loginBox.style.display='none';
+   app.style.display='block';
+   load();
+ }else alert('Wrong Login');
+};
+document.getElementById('saveBtn').onclick=function(){
+ let a=JSON.parse(localStorage.getItem('students')||'[]');
+ a.push({id:'STD'+String(a.length+1).padStart(4,'0'),n:name.value,f:father.value,c:course.value,m:mobile.value});
+ localStorage.setItem('students',JSON.stringify(a));
+ name.value='';father.value='';course.value='';mobile.value='';
+ load();
+};
+function load(){
+ let a=JSON.parse(localStorage.getItem('students')||'[]');
+ document.getElementById('list').innerHTML=a.map(x=>`<tr><td>${x.id}</td><td>${x.n}</td><td>${x.f}</td><td>${x.c}</td><td>${x.m}</td></tr>`).join('');
+}
+</script></body></html>
